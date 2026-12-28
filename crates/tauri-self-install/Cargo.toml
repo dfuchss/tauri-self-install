@@ -1,0 +1,62 @@
+[package]
+name = "tauri-self-install"
+description = "Lets an app without an installer add itself to the app menu, open links and move to Applications, on the user's request"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+tauri-self-install-protocol.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+tempfile.workspace = true
+
+# The versions Tauri builds on, so each crate is built once.
+[target.'cfg(target_os = "linux")'.dependencies]
+gio = "0.22"
+gio-unix = "0.22"
+glib = "0.22"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+libc = "0.2"
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = [
+    "std",
+    "block2",
+    "objc2-uniform-type-identifiers",
+    "NSWorkspace",
+] }
+objc2-core-foundation = { version = "0.3", default-features = false, features = ["std", "CFURL", "CFError"] }
+objc2-foundation = { version = "0.3", default-features = false, features = [
+    "std",
+    "NSError",
+    "NSString",
+    "NSURL",
+] }
+objc2-uniform-type-identifiers = { version = "0.3", default-features = false, features = ["std", "UTType"] }
+plist = "1"
+xattr = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Storage_EnhancedStorage",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_UI_WindowsAndMessaging",
+] }
+windows-registry = "0.101"
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true
