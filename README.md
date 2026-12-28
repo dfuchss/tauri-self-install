@@ -80,7 +80,9 @@ fn main() {
 }
 ```
 
-The identifier and the product name come from `tauri.conf.json`. `set_app_id` names the process
+The identifier and the product name come from `tauri.conf.json`. If `tauri.linux.conf.json` has
+another product name, for the file name of the `AppImage`, give the one for the menu with
+`.name("Demo")`. `set_app_id` names the process
 after the identifier, so the desktop matches the windows to the menu entry and shows its icon.
 
 ### 3. Capability
@@ -148,6 +150,7 @@ when the window gets the focus, as the user may have changed a default elsewhere
 
 | method | effect | default |
 |---|---|---|
+| `.name(text)` | the name in menus, settings and messages | the product name |
 | `.comment(text)` | tooltip on Linux, description in the Windows default apps | none |
 | `.categories([..])` | app menu categories on Linux | none |
 | `.entry_key(key, value)` | another key of the Linux entry, such as `GenericName` or `Name[de]` | none |

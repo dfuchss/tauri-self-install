@@ -12,9 +12,10 @@ use crate::state::{PluginState, QuitHook};
 /// Adds what the app declares to its description.
 type Describe = Box<dyn FnOnce(AppDescription) -> AppDescription + Send>;
 
-/// Configures the plugin; [`Builder::build`] makes it. The identifier and the product name come
-/// from the Tauri configuration.
+/// Configures the plugin; [`Builder::build`] makes it. The identifier and, without
+/// [`Builder::name`], the product name come from the Tauri configuration.
 pub struct Builder<R: Runtime> {
+    name: Option<String>,
     describe: Describe,
     log: LogSink,
     quit: QuitHook<R>,
@@ -31,6 +32,7 @@ impl<R: Runtime> Builder<R> {
     #[must_use]
     pub fn new() -> Self {
         Builder {
+            name: None,
             describe: Box::new(|app| app),
             log: Arc::new(|_line| {}),
             quit: Arc::new(|app| app.exit(0)),
@@ -43,6 +45,15 @@ impl<R: Runtime> Builder<R> {
     ) -> Self {
         let describe = self.describe;
         self.describe = Box::new(move |app| add(describe(app)));
+        self
+    }
+
+    /// The name in menus, settings and messages, if it is not the product name: a Linux
+    /// configuration often has a lowercase one for the file name of the `AppImage`. On macOS
+    /// the app moves to `<name>.app`.
+    #[must_use]
+    pub fn name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
         self
     }
 
@@ -123,9 +134,9 @@ impl<R: Runtime> Builder<R> {
             ])
             .setup(move |app, _api| {
                 let config = app.config();
-                let name = config
-                    .product_name
-                    .clone()
+                let name = self
+                    .name
+                    .or_else(|| config.product_name.clone())
                     .unwrap_or_else(|| app.package_info().name.clone());
                 let description = AppDescription::new(&config.identifier, name);
                 let installer = SelfInstaller::new(
