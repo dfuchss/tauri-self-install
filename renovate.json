@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["local>dfuchss/actions:renovate-preset"],
+  "packageRules": [
+    {
+      "description": "The system bindings must match the versions Tauri (tao, wry) uses, so apps build them once; they are updated with Tauri",
+      "matchDatasources": ["crate"],
+      "matchPackageNames": ["windows", "windows-registry", "gio", "gio-unix", "glib", "block2", "/^objc2/"],
+      "enabled": false
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[default]
+description = "Lets the UI read what is installed and install, uninstall and make default."
+permissions = [
+    "allow-get-state",
+    "allow-install",
+    "allow-uninstall",
+    "allow-make-default",
+]
